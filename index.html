@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      document.querySelector('meta[name="color-scheme"]').content = saved || 'light dark';
+    } catch {}
+  </script>
+  <title>M_zhuangshao · 庄少 | Embedded Engineer &amp; Minecraft Creator</title>
+  <meta name="description" content="M_zhuangshao (庄少) 个人主页与作品集：嵌入式硬件开发 (STM32/STC/ESP/KiCad) 与 Minecraft 生电数据包/材质包创作者。">
+  <link rel="icon" type="image/png" href="./assets/pack.png">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skipLink">跳转到主要内容</a>
+
+  <!-- Scroll Progress Indicator (Scroll-Driven Animation + JS fallback) -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Atmospheric Canvas (Pure CSS gradients + dot grid) -->
+  <div class="ambient-stage" aria-hidden="true"></div>
+
+  <!-- Floating Glass Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand-link">
+        <img src="./assets/pack.png" alt="" width="32" height="32" class="brand-mark">
+        <span class="brand-name">M_zhuangshao</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航" data-i18n-aria="navLabel">
+        <ul role="list">
+          <li><a href="#overview" data-i18n="navOverview">概览</a></li>
+          <li><a href="#status" data-i18n="navStatus">看板</a></li>
+          <li><a href="#projects" data-i18n="navProjects">作品集</a></li>
+          <li><a href="#stack" data-i18n="navStack">技术栈</a></li>
+          <li><a href="#minecraft" data-i18n="navMc">MC 履历</a></li>
+          <li><a href="#friends" data-i18n="navFriends">友链</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-utilities">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="icon-pill"
+          aria-label="Switch to English"
+        >
+          <span class="lang-code" aria-hidden="true">EN</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-pill theme-toggle"
+        >
+          <span class="theme-option-dark">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="visually-hidden" data-i18n="themeToDark">切换到深色模式</span>
+          </span>
+          <span class="theme-option-light">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="visually-hidden" data-i18n="themeToLight">切换到浅色模式</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Stage -->
+    <section id="overview" class="hero-stage">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="studioPill">GDKM-210-Tech-Studio · 开放交流与合作</span>
+          </p>
+
+          <h1 class="hero-title">
+            <span class="hero-greeting" data-i18n="heroGreeting">你好，这里是</span>
+            <span class="hero-name-accent" data-i18n="heroName">庄少</span>
+            <span class="hero-handle" data-i18n="heroHandle">M_zhuangshao</span>
+          </h1>
+
+          <div class="tagline-bar">
+            <p class="tagline-pill">
+              <span class="bracket" aria-hidden="true">&lt;</span>
+              <span id="tagline-text" class="tagline-text">Embedded Engineer × Minecraft Technical Creator</span>
+              <span class="caret" aria-hidden="true"></span>
+              <span class="bracket" aria-hidden="true">&gt;</span>
+            </p>
+            <button
+              type="button"
+              id="ticker-toggle"
+              class="ticker-control"
+              aria-label="暂停标语轮播"
+            >
+              <svg class="icon-pause" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+              </svg>
+              <svg class="icon-play" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <polygon points="7,5 19,12 7,19"></polygon>
+              </svg>
+            </button>
+          </div>
+
+          <p class="hero-bio" data-i18n="heroBio">
+            M from Minecraft。左手 STM32 / STC / KiCad 写底层固件画板子，右手 mcfunction 与模型材质打造 36,000+ 下载量的生电作品——一只偶尔很吵的黑猫。
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" data-i18n="ctaProjects">探索代表作品</a>
+            <a href="https://github.com/Mzhuangshao" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+              <span data-i18n="ctaGithub">GitHub 主页</span>
+            </a>
+            <button type="button" class="btn btn-glass" popovertarget="quick-card-popover" data-i18n="ctaCard">
+              名片 JSON
+            </button>
+          </div>
+
+          <ul class="social-links" role="list" aria-label="外部链接">
+            <li>
+              <a href="https://github.com/Mzhuangshao" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Mzhuangshao">
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://modrinth.com/datapack/atlantis-firebeneathwater" target="_blank" rel="noopener noreferrer" aria-label="Modrinth: Atlantis">
+                Modrinth
+              </a>
+            </li>
+            <li>
+              <a href="https://www.curseforge.com/minecraft/texture-packs/mzhuangshao-block-grid" target="_blank" rel="noopener noreferrer" aria-label="CurseForge: Block Grid">
+                CurseForge
+              </a>
+            </li>
+            <li>
+              <a href="https://www.mcmod.cn/class/17704.html" target="_blank" rel="noopener noreferrer" aria-label="MCMOD 百科">
+                MCMOD
+              </a>
+            </li>
+            <li>
+              <a href="https://www.bilibili.com/video/BV11hSyYPEkc/" target="_blank" rel="noopener noreferrer" aria-label="Bilibili PV">
+                Bilibili
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="hero-visual" aria-label="个人形象展示">
+          <div class="identity-stage glass-surface">
+            <div class="identity-halo" aria-hidden="true"></div>
+            <img
+              src="./assets/pack.png"
+              alt="M_zhuangshao 的 Minecraft 黑猫耳连帽衫角色立绘"
+              width="320"
+              height="320"
+              fetchpriority="high"
+              class="character-render"
+            >
+            <div class="neko-chip glass-chip">
+              <img src="./assets/avatar.png" alt="黑猫头像" width="44" height="44" class="neko-avatar">
+              <div>
+                <p class="neko-title">Annoying black neko</p>
+                <p class="neko-sub">庄少 · 庄庄 · 少少 · 阿庄</p>
+              </div>
+            </div>
+            <div class="stat-chip glass-chip">
+              <span class="stat-chip-value" data-stat="modrinthDownloads">36,017+</span>
+              <span class="stat-chip-label" data-i18n="metricDownloads">Modrinth 总下载</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <a href="#status" class="scroll-cue" aria-label="向下滚动查看状态与作品" data-i18n-aria="scrollHint">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m7 6 5 5 5-5"></path>
+          <path d="m7 13 5 5 5-5"></path>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Bento Live Status Dashboard (inspired by twis.uk/zh/state) -->
+    <section id="status" class="section-band">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="statusEyebrow">LIVE TELEMETRY · 个人看板</p>
+          <h2 class="section-title" data-i18n="statusTitle">此刻状态 &amp; 开源数据</h2>
+        </header>
+
+        <div class="bento-grid">
+          <!-- Clock & Presence Card -->
+          <article class="bento-card bento-clock glass-surface reveal">
+            <h3 class="bento-label" data-i18n="statusClockTitle">本地时间 · UTC+8</h3>
+            <div class="clock-layout">
+              <svg class="analog-clock" viewBox="0 0 100 100" width="92" height="92" aria-hidden="true">
+                <circle cx="50" cy="50" r="46" class="clock-dial"></circle>
+                <g class="clock-ticks">
+                  <line x1="50" y1="8" x2="50" y2="14"></line>
+                  <line x1="92" y1="50" x2="86" y2="50"></line>
+                  <line x1="50" y1="92" x2="50" y2="86"></line>
+                  <line x1="8" y1="50" x2="14" y2="50"></line>
+                </g>
+                <line id="clock-hour" x1="50" y1="50" x2="50" y2="27" class="hand-hour"></line>
+                <line id="clock-minute" x1="50" y1="50" x2="50" y2="18" class="hand-minute"></line>
+                <line id="clock-second" x1="50" y1="54" x2="50" y2="15" class="hand-second"></line>
+                <circle cx="50" cy="50" r="3" class="clock-pin"></circle>
+              </svg>
+              <div class="clock-readout">
+                <p id="digital-time" class="digital-time">--:--:--</p>
+                <p id="digital-date" class="digital-date">----</p>
+                <p id="presence-badge" class="presence-badge">在线折腾中</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Telemetry Numbers Card -->
+          <article class="bento-card bento-metrics glass-surface reveal">
+            <h3 class="bento-label" data-i18n="statusMetricsTitle">作品影响力</h3>
+            <dl class="metrics-grid">
+              <div class="metric-tile">
+                <dt data-i18n="metricDownloads">Modrinth 总下载</dt>
+                <dd class="metric-num accent-emerald" data-stat="modrinthDownloads">36,017+</dd>
+              </div>
+              <div class="metric-tile">
+                <dt data-i18n="metricRepos">GitHub 公开仓库</dt>
+                <dd class="metric-num accent-cyan" data-stat="githubRepos">27</dd>
+              </div>
+              <div class="metric-tile">
+                <dt data-i18n="metricMcSpan">材质兼容跨度</dt>
+                <dd class="metric-num">1.19–26.3</dd>
+              </div>
+              <div class="metric-tile">
+                <dt data-i18n="metricMcu">主力硬件平台</dt>
+                <dd class="metric-num accent-amber">STM32 · ESP</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Dual-Track Focus Progress Card -->
+          <article class="bento-card bento-focus glass-surface reveal">
+            <h3 class="bento-label" data-i18n="statusFocusTitle">双栖技能树分布</h3>
+            <ul class="meter-list" role="list">
+              <li>
+                <div class="meter-head">
+                  <span>Embedded &amp; PCB (C/C++ · STM32 · STC · KiCad)</span>
+                  <span class="meter-pct">90%</span>
+                </div>
+                <div class="meter-track" role="img" aria-label="Embedded and PCB 90%">
+                  <span class="meter-fill fill-cyan" style="--fill: 90%"></span>
+                </div>
+              </li>
+              <li>
+                <div class="meter-head">
+                  <span>Minecraft Technical (mcfunction · Models · Server Ops)</span>
+                  <span class="meter-pct">95%</span>
+                </div>
+                <div class="meter-track" role="img" aria-label="Minecraft Technical 95%">
+                  <span class="meter-fill fill-emerald" style="--fill: 95%"></span>
+                </div>
+              </li>
+              <li>
+                <div class="meter-head">
+                  <span>Automation &amp; Scripts (Python · Lua · PowerShell)</span>
+                  <span class="meter-pct">82%</span>
+                </div>
+                <div class="meter-track" role="img" aria-label="Automation and Scripts 82%">
+                  <span class="meter-fill fill-amber" style="--fill: 82%"></span>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Neko Manual / Bio Quote Card -->
+          <article class="bento-card bento-quote glass-surface reveal">
+            <h3 class="bento-label" data-i18n="statusBioTitle">黑猫使用说明</h3>
+            <blockquote class="neko-quote">
+              <p data-i18n="nekoQuote">“M from Minecraft — 既写得出寄存器级中断和防水光电计时器，也守得住生电服务器与 28k+ 下载的护眼材质。”</p>
+            </blockquote>
+            <div class="alias-chips" aria-label="昵称标签">
+              <span># 庄少</span>
+              <span># GDKM-210</span>
+              <span># 水寒火暖</span>
+              <span># 百搭护眼</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Showcase -->
+    <section id="projects" class="section-band">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="projectsEyebrow">SELECTED WORKS · 作品集秀肌肉</p>
+            <h2 class="section-title" data-i18n="projectsTitle">代码、焊锡与方块世界</h2>
+            <p class="section-desc" data-i18n="projectsDesc">精选公开代表项目，支持按领域平滑筛选并点击卡片查看技术细节。</p>
+          </div>
+
+          <search class="filter-bar" aria-label="按类别筛选作品" data-i18n-aria="filterLabel">
+            <div class="filter-pills" role="group" aria-label="作品分类">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="filterAll">全部作品</button>
+              <button type="button" class="filter-btn" data-filter="minecraft" aria-pressed="false" data-i18n="filterMc">Minecraft 生态</button>
+              <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false" data-i18n="filterEmbedded">嵌入式 &amp; 硬件</button>
+              <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false" data-i18n="filterTools">效率 &amp; 脚本</button>
+            </div>
+          </search>
+        </div>
+
+        <div id="project-grid" class="project-grid">
+          <!-- Populated dynamically by scripts/app.js from scripts/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Arsenal -->
+    <section id="stack" class="section-band">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="stackEyebrow">TECH ARSENAL · 技术栈</p>
+          <h2 class="section-title" data-i18n="stackTitle">硬件与软件工具箱</h2>
+        </header>
+
+        <div id="stack-grid" class="stack-grid">
+          <!-- Populated dynamically by scripts/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Minecraft Chronicle -->
+    <section id="minecraft" class="section-band">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="mcEyebrow">MINECRAFT CHRONICLE · 我与我的世界</p>
+          <h2 class="section-title" data-i18n="mcTitle">服务器与社区履历</h2>
+        </header>
+
+        <div class="table-card glass-surface reveal">
+          <div class="table-scroller" tabindex="0" role="region" aria-label="服务器与社区履历表">
+            <table class="chronicle-table">
+              <caption class="visually-hidden" data-i18n="mcCaption">Minecraft 社区服务器与百科编辑履历列表</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="mcColServer">服务器 / 社区</th>
+                  <th scope="col" data-i18n="mcColRole">角色与头衔</th>
+                  <th scope="col" data-i18n="mcColState">状态</th>
+                </tr>
+              </thead>
+              <tbody id="chronicle-body">
+                <!-- Populated dynamically by scripts/app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Friends & Link Exchange (tribute to twis.uk/zh/friend & hendrixshen/friends) -->
+    <section id="friends" class="section-band">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="friendsEyebrow">FRIENDS &amp; LINKS · 友情链接</p>
+          <h2 class="section-title" data-i18n="friendsTitle">同频的伙伴们</h2>
+        </header>
+
+        <div id="friends-grid" class="friends-grid reveal">
+          <!-- Populated dynamically by scripts/app.js -->
+        </div>
+
+        <hr class="scissor-divider" aria-hidden="true">
+
+        <article class="exchange-card glass-surface reveal">
+          <div class="exchange-header">
+            <div class="exchange-identity">
+              <img src="./assets/avatar.png" alt="M_zhuangshao 头像" width="52" height="52" loading="lazy" class="exchange-avatar">
+              <div>
+                <h3 data-i18n="friendsExchangeTitle">交换友链 · 我的站点信息</h3>
+                <p class="exchange-sub">mzhuangshao.github.io</p>
+              </div>
+            </div>
+            <button type="button" id="copy-json-btn" class="btn btn-primary" data-i18n="copyJson">
+              复制 JSON
+            </button>
+          </div>
+
+          <pre class="json-block" role="region" aria-label="友链 JSON 配置" tabindex="0"><code id="friend-json-code"></code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong>M_zhuangshao</strong> · <span data-i18n="footerNote">纯静态零构建依赖 · 专为 mzhuangshao.github.io 打造</span>
+      </p>
+      <p class="footer-meta">
+        <span>© <span id="footer-year">2026</span> M_zhuangshao</span>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Mzhuangshao" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://modrinth.com/datapack/atlantis-firebeneathwater" target="_blank" rel="noopener noreferrer">Modrinth</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Corner Dock (nod to blog.hendrixshen.moe) -->
+  <div class="floating-dock" aria-label="快捷工具">
+    <button type="button" id="back-to-top" class="dock-btn" aria-label="返回顶部" data-i18n-aria="backToTop" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Native Popover: Quick Identity JSON -->
+  <div id="quick-card-popover" popover="auto" class="quick-popover glass-surface">
+    <div class="popover-head">
+      <strong>M_zhuangshao · Quick Card</strong>
+      <button type="button" class="popover-close" popovertarget="quick-card-popover" popovertargetaction="hide" aria-label="关闭名片">✕</button>
+    </div>
+    <pre class="json-block compact" role="region" aria-label="快速名片 JSON" tabindex="0"><code id="popover-json-code"></code></pre>
+    <button type="button" id="popover-copy-btn" class="btn btn-primary btn-full" data-i18n="copyJson">复制 JSON</button>
+  </div>
+
+  <!-- Native Modal Dialog: Project Case Study Inspector -->
+  <dialog id="project-dialog" closedby="any" aria-labelledby="dialog-title" class="project-dialog glass-surface">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div class="dialog-title-group">
+          <div id="dialog-icon-slot" class="dialog-icon-slot" aria-hidden="true"></div>
+          <div>
+            <p id="dialog-subtitle" class="dialog-subtitle"></p>
+            <h1 id="dialog-title" class="dialog-title"></h1>
+          </div>
+        </div>
+        <button type="button" id="dialog-close-btn" class="icon-pill" aria-label="关闭详情" data-i18n-aria="modalClose" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <p id="dialog-summary" class="dialog-summary"></p>
+        <div id="dialog-metrics" class="dialog-metrics"></div>
+
+        <h2 class="dialog-section-label" data-i18n="modalHighlights">核心亮点</h2>
+        <ul id="dialog-highlights" class="dialog-highlights"></ul>
+
+        <ul id="dialog-tags" class="tag-list" role="list"></ul>
+      </div>
+
+      <footer class="dialog-foot">
+        <span class="dialog-foot-label" data-i18n="modalLinks">相关传送门</span>
+        <div id="dialog-links" class="dialog-links"></div>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Accessible Live Region Toast -->
+  <div id="live-toast" class="live-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>
