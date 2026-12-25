@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      document.querySelector('meta[name="color-scheme"]').content = saved || 'light dark';
+    } catch {}
+  </script>
+  <title>公开报道与研学足迹 · M_zhuangshao</title>
+  <meta name="description" content="M_zhuangshao (庄少) 在校期间参与或联合组织策划的学科竞赛、企业研学与社区志愿活动公开报道归档，以及全网个人主页传送门。">
+  <link rel="icon" type="image/png" href="./assets/pack.png">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skipLink">跳转到主要内容</a>
+
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient-stage" aria-hidden="true"></div>
+
+  <!-- Shared Floating Glass Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-link">
+        <img src="./assets/pack.png" alt="" width="32" height="32" class="brand-mark">
+        <span class="brand-name">M_zhuangshao</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航" data-i18n-aria="navLabel">
+        <ul role="list">
+          <li><a href="./index.html#overview" data-i18n="navOverview">概览</a></li>
+          <li><a href="./index.html#projects" data-i18n="navProjects">作品集</a></li>
+          <li><a href="./index.html#stack" data-i18n="navStack">技术栈</a></li>
+          <li><a href="./reports.html" aria-current="page" data-i18n="navReports">报道</a></li>
+          <li><a href="./index.html#friends" data-i18n="navFriends">友链</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-utilities">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="icon-pill"
+          aria-label="Switch to English"
+        >
+          <span class="lang-code" aria-hidden="true">EN</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-pill theme-toggle"
+        >
+          <span class="theme-option-dark">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="visually-hidden" data-i18n="themeToDark">切换到深色模式</span>
+          </span>
+          <span class="theme-option-light">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="visually-hidden" data-i18n="themeToLight">切换到浅色模式</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Subpage Hero -->
+    <section class="subpage-hero">
+      <div class="container">
+        <a href="./index.html" class="back-link">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="reportsBackHome">返回主页</span>
+        </a>
+
+        <div class="section-head-split subpage-head">
+          <div>
+            <p class="eyebrow" data-i18n="reportsEyebrow">PUBLIC REPORTS · 研学与媒体报道</p>
+            <h1 class="subpage-title" data-i18n="reportsPageTitle">公开报道与研学足迹</h1>
+            <p class="section-desc" data-i18n="reportsPageDesc">
+              收录在校期间参与或联合组织策划的学科竞赛、工业基地研学交流与社区公益义修等官方公开报道。
+            </p>
+          </div>
+
+          <search class="filter-bar" aria-label="按类别筛选报道" data-i18n-aria="reportsFilterLabel">
+            <div class="filter-pills" role="group" aria-label="报道分类">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="reportsFilterAll">全部报道</button>
+              <button type="button" class="filter-btn" data-filter="study" aria-pressed="false" data-i18n="reportsFilterStudy">企业研学</button>
+              <button type="button" class="filter-btn" data-filter="competition" aria-pressed="false" data-i18n="reportsFilterCompetition">竞赛实践</button>
+              <button type="button" class="filter-btn" data-filter="community" aria-pressed="false" data-i18n="reportsFilterCommunity">志愿策划</button>
+            </div>
+          </search>
+        </div>
+
+        <div id="reports-list" class="reports-timeline">
+          <!-- Populated dynamically by scripts/reports.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Personal Links Hub -->
+    <section id="links-hub" class="section-band">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow" data-i18n="linksHubEyebrow">LINKS HUB · 全部个人站点</p>
+          <h2 class="section-title" data-i18n="linksHubTitle">全网传送门</h2>
+        </header>
+
+        <div id="links-hub-grid" class="links-hub-grid reveal">
+          <!-- Populated dynamically by scripts/reports.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong>M_zhuangshao</strong> · <span data-i18n="footerNote">纯静态零构建依赖 · 专为 mzhuangshao.github.io 打造</span>
+      </p>
+      <p class="footer-meta">
+        <span>© <span id="footer-year">2026</span> M_zhuangshao</span>
+        <span aria-hidden="true">·</span>
+        <a href="./index.html" data-i18n="reportsBackHome">返回主页</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Mzhuangshao" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://oshwhub.com/they_say_need_name" target="_blank" rel="noopener noreferrer">OSHW Hub</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="floating-dock" aria-label="快捷工具">
+    <button type="button" id="back-to-top" class="dock-btn" aria-label="返回顶部" data-i18n-aria="backToTop" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    </button>
+  </div>
+
+  <script type="module" src="./scripts/reports.js"></script>
+</body>
+</html>

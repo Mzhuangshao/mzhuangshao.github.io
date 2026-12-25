@@ -1,5 +1,11 @@
 @layer reset, tokens, base, layout, components, utilities;
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 @layer reset {
   html,
   body,
@@ -510,9 +516,10 @@
       text-decoration: none;
       transition: background-color 0.2s ease, color 0.2s ease;
 
-      &:hover {
+      &:hover,
+      &[aria-current="page"] {
         color: var(--text-primary);
-        background: color-mix(in oklab, var(--accent-cyan) 12%, transparent);
+        background: color-mix(in oklab, var(--accent-cyan) 14%, transparent);
       }
     }
   }
@@ -1099,7 +1106,7 @@
 
   .metric-num {
     font-family: var(--font-mono);
-    font-size: 1.35rem;
+    font-size: clamp(1.05rem, 0.92rem + 0.55cqi, 1.32rem);
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     color: var(--text-primary);
@@ -1485,9 +1492,75 @@
   }
 
   .table-scroller {
-    overflow-x: auto;
-    overscroll-behavior: contain;
+    position: relative;
+    max-block-size: min(24rem, 58dvh);
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+    scrollbar-gutter: stable;
     border-radius: var(--radius-md);
+    container-type: scroll-state;
+
+    &::before,
+    &::after {
+      content: "";
+      display: block;
+      position: sticky;
+      block-size: 0.75rem;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    &::before {
+      inset-block-start: 0;
+      margin-block-end: -0.75rem;
+      background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.16), transparent);
+    }
+
+    &::after {
+      inset-block-end: 0;
+      margin-block-start: -0.75rem;
+      background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.16), transparent);
+    }
+  }
+
+  @container scroll-state(scrollable: block-start) {
+    .table-scroller::before {
+      opacity: 1;
+    }
+  }
+
+  @container scroll-state(scrollable: block-end) {
+    .table-scroller::after {
+      opacity: 1;
+    }
+  }
+
+  @supports not (container-type: scroll-state) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes table-show-shadow {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .table-scroller::before,
+      .table-scroller::after {
+        animation: table-show-shadow linear both;
+        animation-timeline: scroll(nearest block);
+      }
+
+      .table-scroller::before {
+        animation-range: 0 2rem;
+      }
+
+      .table-scroller::after {
+        animation-direction: reverse;
+        animation-range: calc(100% - 2rem) 100%;
+      }
+    }
   }
 
   .chronicle-table {
@@ -1503,6 +1576,11 @@
     }
 
     & thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--bg-surface-strong);
+      backdrop-filter: blur(12px);
       font-family: var(--font-mono);
       font-size: 0.78rem;
       letter-spacing: 0.06em;
@@ -1545,6 +1623,302 @@
   .state-alumni {
     color: var(--text-muted);
     background: color-mix(in oklab, var(--bg-subtle) 85%, transparent);
+  }
+
+  /* Public Reports Teaser (Homepage) */
+  .reports-teaser-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .reports-teaser-card {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .reports-preview-list {
+    display: grid;
+  }
+
+  .report-preview-item:not(:last-child) {
+    border-block-end: 1px solid color-mix(in oklab, var(--border-glass) 70%, transparent);
+  }
+
+  .report-preview-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.9rem 0.65rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: color-mix(in oklab, var(--accent-cyan) 9%, transparent);
+
+      & .report-preview-title,
+      & .report-preview-arrow {
+        color: var(--accent-cyan);
+      }
+    }
+  }
+
+  .report-preview-date {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .report-preview-title {
+    font-weight: 600;
+    font-size: 0.96rem;
+    color: var(--text-primary);
+    transition: color 0.2s ease;
+  }
+
+  .report-preview-role {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: color-mix(in oklab, var(--bg-subtle) 82%, transparent);
+    border: 1px solid var(--border-glass);
+    white-space: nowrap;
+  }
+
+  .report-preview-arrow {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+  }
+
+  @media (max-width: 44rem) {
+    .report-preview-link {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .report-preview-role {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  .reports-more-disclosure {
+    border-block-start: 1px dashed var(--border-glass);
+    margin-block-start: 0.25rem;
+    padding-block-start: 0.35rem;
+  }
+
+  .reports-more-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.5rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: var(--radius-md);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "▸";
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      background: color-mix(in oklab, var(--accent-cyan) 10%, transparent);
+    }
+  }
+
+  .reports-more-disclosure[open] > .reports-more-summary::before {
+    transform: rotate(90deg);
+  }
+
+  .reports-preview-rest {
+    border-block-start: 1px solid color-mix(in oklab, var(--border-glass) 55%, transparent);
+    margin-block-start: 0.25rem;
+  }
+
+  /* Secondary Page: Public Reports Archive & Links Hub */
+  .subpage-hero {
+    padding-block: clamp(2.25rem, 1.8rem + 2vw, 3.75rem) 2rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 2.25rem;
+    padding: 0.3rem 0.85rem;
+    margin-block-end: 1.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-glass);
+    background: var(--bg-surface);
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+  }
+
+  .subpage-head {
+    margin-block-end: 2rem;
+  }
+
+  .subpage-title {
+    font-size: clamp(1.85rem, 1.35rem + 2.2vw, 3rem);
+    color: var(--text-primary);
+  }
+
+  .reports-timeline {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .report-card {
+    --card-accent: var(--accent-cyan);
+    padding: 1.4rem 1.5rem;
+    display: grid;
+    gap: 0.85rem;
+    view-transition-class: project-card;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+    &[data-accent="emerald"] {
+      --card-accent: var(--accent-emerald);
+    }
+
+    &[data-accent="amber"] {
+      --card-accent: var(--accent-amber);
+    }
+
+    &[data-accent="violet"] {
+      --card-accent: var(--accent-violet);
+    }
+
+    &:hover {
+      border-color: color-mix(in oklab, var(--card-accent) 55%, var(--border-glass));
+      box-shadow: var(--shadow-card-hover);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  .report-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.8rem;
+  }
+
+  .report-date {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .report-source {
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .report-card-title {
+    font-size: clamp(1.12rem, 1rem + 0.55vw, 1.38rem);
+
+    & a {
+      text-decoration: none;
+
+      &:hover {
+        color: var(--card-accent);
+      }
+    }
+  }
+
+  .report-card-summary {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-inline-size: 72ch;
+  }
+
+  .report-card-footer {
+    display: flex;
+    justify-content: flex-start;
+    padding-block-start: 0.35rem;
+  }
+
+  .links-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    gap: 1rem;
+  }
+
+  .link-hub-card {
+    padding: 1.15rem 1.25rem;
+    display: grid;
+    gap: 0.3rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: var(--accent-cyan);
+      box-shadow: var(--shadow-card-hover);
+
+      & .link-hub-arrow {
+        color: var(--accent-cyan);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-3px);
+      }
+    }
+  }
+
+  .link-hub-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: var(--text-primary);
+  }
+
+  .link-hub-arrow {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .link-hub-handle {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+  }
+
+  .link-hub-desc {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
   }
 
   /* Friends Grid & Butterfly Scissor Divider */

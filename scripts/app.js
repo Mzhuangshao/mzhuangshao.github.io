@@ -3,70 +3,26 @@ import {
   PROJECTS,
   STACK_GROUPS,
   MC_CHRONICLE,
+  PUBLIC_REPORTS,
   FRIENDS,
   I18N,
 } from './data.js';
+import {
+  $,
+  $$,
+  initThemeToggle,
+  initScrollUtilities,
+  getSavedLang,
+  saveLang,
+} from './shared.js';
 
 const state = {
-  lang: 'zh',
+  lang: getSavedLang(),
   filter: 'all',
   tickerIndex: 0,
   tickerPaused: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   stats: { ...PROFILE.statsFallback },
 };
-
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-/* --------------------------------------------------------------------------
- * 1. Dark Mode Toggle (Strict Modern Web Guidance two-state override model)
- * ------------------------------------------------------------------------ */
-const colorSchemeMeta = $('meta[name="color-scheme"]');
-const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-function getStoredScheme() {
-  try {
-    return localStorage.getItem('color-scheme');
-  } catch {
-    return null;
-  }
-}
-
-function getEffectiveScheme() {
-  const stored = getStoredScheme();
-  if (stored === 'light' || stored === 'dark') return stored;
-  return systemDarkQuery.matches ? 'dark' : 'light';
-}
-
-function applyScheme(storedValue) {
-  colorSchemeMeta.content = storedValue || 'light dark';
-}
-
-function toggleColorScheme() {
-  const current = getEffectiveScheme();
-  const target = current === 'dark' ? 'light' : 'dark';
-  const systemPref = systemDarkQuery.matches ? 'dark' : 'light';
-
-  let nextStored = null;
-  if (target !== systemPref) {
-    nextStored = target;
-    try {
-      localStorage.setItem('color-scheme', target);
-    } catch {}
-  } else {
-    try {
-      localStorage.removeItem('color-scheme');
-    } catch {}
-  }
-
-  applyScheme(nextStored);
-}
-
-window.addEventListener('storage', (event) => {
-  if (event.key === 'color-scheme') {
-    applyScheme(event.newValue);
-  }
-});
 
 /* --------------------------------------------------------------------------
  * 2. Bilingual Support (ZH / EN)
@@ -101,6 +57,7 @@ function applyTranslations() {
   renderProjects(false);
   renderStack();
   renderChronicle();
+  renderReportsTeaser();
   renderFriends();
 }
 
@@ -367,7 +324,8 @@ function renderProjects(animate = true) {
   };
 
   if (animate && document.startViewTransition) {
-    document.startViewTransition(updateDOM);
+    const vt = document.startViewTransition(updateDOM);
+    vt.finished.catch(() => {});
   } else {
     updateDOM();
   }
@@ -428,6 +386,53 @@ function renderChronicle() {
   });
 
   tbody.replaceChildren(...rows);
+}
+
+function createReportTeaserItem(report) {
+  const li = document.createElement('li');
+  li.className = 'report-preview-item';
+
+  const link = document.createElement('a');
+  link.className = 'report-preview-link';
+  link.href = report.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+
+  const date = document.createElement('time');
+  date.className = 'report-preview-date';
+  date.dateTime = report.date.replaceAll('.', '-');
+  date.textContent = report.date;
+
+  const title = document.createElement('span');
+  title.className = 'report-preview-title';
+  title.textContent = report.title[state.lang];
+
+  const role = document.createElement('span');
+  role.className = 'report-preview-role';
+  role.textContent = report.role[state.lang];
+
+  const arrow = document.createElement('span');
+  arrow.className = 'report-preview-arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '↗';
+
+  link.append(date, title, role, arrow);
+  li.append(link);
+  return li;
+}
+
+function renderReportsTeaser() {
+  const countPill = $('#reports-count-pill');
+  if (countPill) {
+    countPill.textContent = `${PUBLIC_REPORTS.length} ${t('reportsCountSuffix')}`;
+  }
+
+  const topList = $('#reports-preview-top');
+  const restList = $('#reports-preview-rest');
+  if (!topList || !restList) return;
+
+  topList.replaceChildren(...PUBLIC_REPORTS.slice(0, 3).map(createReportTeaserItem));
+  restList.replaceChildren(...PUBLIC_REPORTS.slice(3).map(createReportTeaserItem));
 }
 
 function renderFriends() {
@@ -643,71 +648,14 @@ $('#copy-json-btn').addEventListener('click', copyFriendJson);
 $('#popover-copy-btn').addEventListener('click', copyFriendJson);
 
 /* --------------------------------------------------------------------------
- * 10. Scroll-Driven Animation Fallbacks + Back-to-Top Dock
+ * 10. Event Wiring & Init
  * ------------------------------------------------------------------------ */
-const backToTopBtn = $('#back-to-top');
-const progressEl = $('#scroll-progress');
-const needsScrollProgressFallback = !CSS.supports('animation-timeline', 'scroll()');
-
-let scrollRafPending = false;
-window.addEventListener(
-  'scroll',
-  () => {
-    if (scrollRafPending) return;
-    scrollRafPending = true;
-    requestAnimationFrame(() => {
-      scrollRafPending = false;
-      const y = window.scrollY;
-      backToTopBtn.hidden = y < 420;
-
-      if (needsScrollProgressFallback) {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
-        progressEl.style.transform = `scaleX(${ratio})`;
-      }
-    });
-  },
-  { passive: true },
-);
-
-backToTopBtn.addEventListener('click', () => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-});
-
-/* IntersectionObserver fallback for scroll reveal when CSS view() is unsupported */
-if (
-  !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-  window.matchMedia('(prefers-reduced-motion: no-preference)').matches
-) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.12 },
-  );
-
-  for (const el of $$('.reveal')) {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(16px)';
-    el.style.transition = 'opacity 0.45s ease-out, transform 0.45s ease-out';
-    observer.observe(el);
-  }
-}
-
-/* --------------------------------------------------------------------------
- * 11. Event Wiring & Init
- * ------------------------------------------------------------------------ */
-$('#theme-toggle').addEventListener('click', toggleColorScheme);
+initThemeToggle();
+initScrollUtilities();
 
 $('#lang-toggle').addEventListener('click', () => {
   state.lang = state.lang === 'zh' ? 'en' : 'zh';
+  saveLang(state.lang);
   applyTranslations();
   updateClock();
 });

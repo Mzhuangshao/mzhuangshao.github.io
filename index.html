@@ -39,6 +39,7 @@
           <li><a href="#projects" data-i18n="navProjects">作品集</a></li>
           <li><a href="#stack" data-i18n="navStack">技术栈</a></li>
           <li><a href="#minecraft" data-i18n="navMc">MC 履历</a></li>
+          <li><a href="#reports" data-i18n="navReports">报道</a></li>
           <li><a href="#friends" data-i18n="navFriends">友链</a></li>
         </ul>
       </nav>
@@ -139,23 +140,33 @@
               </a>
             </li>
             <li>
-              <a href="https://modrinth.com/datapack/atlantis-firebeneathwater" target="_blank" rel="noopener noreferrer" aria-label="Modrinth: Atlantis">
+              <a href="https://space.bilibili.com/177225410" target="_blank" rel="noopener noreferrer" aria-label="Bilibili: M_zhuangshao">
+                Bilibili
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/@Mzhuangshao" target="_blank" rel="noopener noreferrer" aria-label="YouTube: Mzhuangshao">
+                YouTube
+              </a>
+            </li>
+            <li>
+              <a href="https://modrinth.com/user/mzhuangshao" target="_blank" rel="noopener noreferrer" aria-label="Modrinth: mzhuangshao">
                 Modrinth
               </a>
             </li>
             <li>
-              <a href="https://www.curseforge.com/minecraft/texture-packs/mzhuangshao-block-grid" target="_blank" rel="noopener noreferrer" aria-label="CurseForge: Block Grid">
-                CurseForge
+              <a href="https://namemc.com/profile/M_zhuangshao" target="_blank" rel="noopener noreferrer" aria-label="NameMC: M_zhuangshao">
+                NameMC
               </a>
             </li>
             <li>
-              <a href="https://www.mcmod.cn/class/17704.html" target="_blank" rel="noopener noreferrer" aria-label="MCMOD 百科">
+              <a href="https://www.mcmod.cn/author/34074.html" target="_blank" rel="noopener noreferrer" aria-label="MCMOD 创作者主页">
                 MCMOD
               </a>
             </li>
             <li>
-              <a href="https://www.bilibili.com/video/BV11hSyYPEkc/" target="_blank" rel="noopener noreferrer" aria-label="Bilibili PV">
-                Bilibili
+              <a href="https://oshwhub.com/they_say_need_name" target="_blank" rel="noopener noreferrer" aria-label="立创开源硬件平台 OSHW Hub">
+                OSHW Hub
               </a>
             </li>
           </ul>
@@ -242,8 +253,8 @@
                 <dd class="metric-num accent-cyan" data-stat="githubRepos">27</dd>
               </div>
               <div class="metric-tile">
-                <dt data-i18n="metricMcSpan">材质兼容跨度</dt>
-                <dd class="metric-num">1.19–26.3</dd>
+                <dt data-i18n="metricMcSpan">作品兼容跨度</dt>
+                <dd class="metric-num">Minecraft 1.13–26.3</dd>
               </div>
               <div class="metric-tile">
                 <dt data-i18n="metricMcu">主力硬件平台</dt>
@@ -310,7 +321,7 @@
           <div>
             <p class="eyebrow" data-i18n="projectsEyebrow">SELECTED WORKS · 作品集秀肌肉</p>
             <h2 class="section-title" data-i18n="projectsTitle">代码、焊锡与方块世界</h2>
-            <p class="section-desc" data-i18n="projectsDesc">精选公开代表项目，支持按领域平滑筛选并点击卡片查看技术细节。</p>
+            <p class="section-desc" data-i18n="projectsDesc">精选公开代表项目，点击卡片查看技术细节。</p>
           </div>
 
           <search class="filter-bar" aria-label="按类别筛选作品" data-i18n-aria="filterLabel">
@@ -371,6 +382,44 @@
       </div>
     </section>
 
+    <!-- Public Reports & Industry Visits Teaser (links to secondary page reports.html) -->
+    <section id="reports" class="section-band">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <p class="eyebrow" data-i18n="reportsEyebrow">PUBLIC REPORTS · 研学与媒体报道</p>
+            <h2 class="section-title" data-i18n="reportsTitle">在校竞赛、企业研学与实践足迹</h2>
+            <p class="section-desc" data-i18n="reportsTeaserDesc">
+              记录在智能制造学院期间参与的电赛备战、西门子与嘉立创企业研学，以及社区电脑义修等公开报道。
+            </p>
+          </div>
+
+          <div class="reports-teaser-cta">
+            <span class="metric-pill" id="reports-count-pill">5 篇公开报道</span>
+            <a href="./reports.html" class="btn btn-primary">
+              <span data-i18n="reportsViewAll">查看完整报道页</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="reports-teaser-card glass-surface reveal">
+          <ul id="reports-preview-top" class="reports-preview-list" role="list">
+            <!-- Populated dynamically by scripts/app.js -->
+          </ul>
+
+          <details class="reports-more-disclosure">
+            <summary class="reports-more-summary">
+              <span data-i18n="reportsExpandRest">展开其余报道摘要</span>
+            </summary>
+            <ul id="reports-preview-rest" class="reports-preview-list reports-preview-rest" role="list">
+              <!-- Populated dynamically by scripts/app.js -->
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Friends & Link Exchange (tribute to twis.uk/zh/friend & hendrixshen/friends) -->
     <section id="friends" class="section-band">
       <div class="container">
@@ -414,9 +463,13 @@
       <p class="footer-meta">
         <span>© <span id="footer-year">2026</span> M_zhuangshao</span>
         <span aria-hidden="true">·</span>
+        <a href="./reports.html" data-i18n="navReports">报道</a>
+        <span aria-hidden="true">·</span>
         <a href="https://github.com/Mzhuangshao" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span aria-hidden="true">·</span>
-        <a href="https://modrinth.com/datapack/atlantis-firebeneathwater" target="_blank" rel="noopener noreferrer">Modrinth</a>
+        <a href="https://modrinth.com/user/mzhuangshao" target="_blank" rel="noopener noreferrer">Modrinth</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://oshwhub.com/they_say_need_name" target="_blank" rel="noopener noreferrer">OSHW Hub</a>
       </p>
     </div>
   </footer>
